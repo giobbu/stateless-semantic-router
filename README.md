@@ -47,21 +47,13 @@ The exact URL may differ depending on your Docker environment and Model Runner c
 
 ## Getting Started
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/<your-username>/<your-repository>.git
-cd <your-repository>
-```
-
-
-### 2. Start the application
+### 1. Start the application
 
 ```bash
 docker compose up --build -d
 ```
 
-### 3. Check the application
+### 2. Check the application
 
 The API will be available at:
 
@@ -167,16 +159,6 @@ curl -X POST "http://localhost:8000/router" \
   }'
 ```
 
-## Future Improvements
-
-Potential improvements include:
-
-- Configurable minimum similarity thresholds.
-- Route filtering based on similarity scores.
-- Embedding caching to reduce repeated computation.
-- Support for additional embedding providers.
-- Automated tests and performance benchmarks.
-- Request logging and monitoring.
 
 ## License
 
