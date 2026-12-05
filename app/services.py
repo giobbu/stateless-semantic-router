@@ -2,16 +2,15 @@ import os
 import numpy as np
 import httpx
 
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "ai/qwen3-embedding")
-DMR_URL = os.getenv("DMR_URL", "http://localhost:12434/engines/v1")
+EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME")
 
-async def embed(client: httpx.AsyncClient, texts: list[str]) -> list[np.ndarray]:
+async def embed(aclient: httpx.AsyncClient, texts: list[str]) -> list[np.ndarray]:
     """
     Generate embeddings using Docker Model Runner.
     """
-    response = await client.post(f"{DMR_URL}/embeddings",
+    response = await aclient.post("/embeddings",
                                  json={
-                                        "model": EMBEDDING_MODEL,
+                                        "model": EMBEDDING_MODEL_NAME,
                                         "input": texts
                                     }
                                 )
@@ -23,9 +22,10 @@ async def embed(client: httpx.AsyncClient, texts: list[str]) -> list[np.ndarray]
     items = sorted(data["data"], key=lambda item: item["index"])
     return [np.asarray(item["embedding"], dtype=np.float32) for item in items]
     
-
-
 def cosine_similarity(a, b):
+    """
+    Compute the cosine similarity between two vectors.
+    """
     denominator = np.linalg.norm(a) * np.linalg.norm(b)
     if denominator == 0:
         return 0.0
