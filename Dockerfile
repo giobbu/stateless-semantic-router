@@ -4,7 +4,7 @@ FROM python:3.12.10-slim AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:0.7.8 /uv /uvx /bin/
 
-WORKDIR /app
+WORKDIR /home
 
 ENV UV_COMPILE_BYTECODE=1
 ENV UV_LINK_MODE=copy
@@ -19,17 +19,22 @@ RUN uv sync --frozen --no-install-project --no-dev
 # Stage 2: Runtime
 FROM python:3.12.10-slim
 
-WORKDIR /app
+RUN groupadd --system appuser \
+    && useradd --system --gid appuser appuser \
+    && chown appuser:appuser /home
 
-ENV PATH="/app/.venv/bin:$PATH"
+WORKDIR /home
+
+ENV PATH="/home/.venv/bin:$PATH"
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 # Copy virtual environment
-COPY --from=builder /app/.venv /app/.venv
+COPY --from=builder /home/.venv /home/.venv
+# Set ownership of the /app* to the appuser
+COPY --chown=appuser:appuser app/ ./app/
 
-# Copy application
-COPY app/ ./app/
+USER appuser
 
 EXPOSE 8000
 
