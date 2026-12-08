@@ -7,7 +7,7 @@ from app.schemas import SemanticRequest, SemanticResponse, RouteScore
 from app.services import embed, cosine_similarity
 from app.config import config
 
-DMR_URL = os.getenv("DMR_URL")
+DMR_URL = os.getenv("DMR_URL", "http://model-runner.docker.internal/engines/v1")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

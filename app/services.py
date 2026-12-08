@@ -1,6 +1,9 @@
 import os
 import numpy as np
 import httpx
+from dotenv import load_dotenv
+
+load_dotenv()  # Load environment variables from .env file
 
 EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME")
 
