@@ -1,4 +1,13 @@
 services:
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
   semantic-router:
     build:
       context: .
@@ -12,3 +21,6 @@ services:
       DMR_URL: http://model-runner.docker.internal/engines/v1
       CLIENT_TIMEOUT: 60
     restart: unless-stopped
+
+volumes:
+  qdrant_data:

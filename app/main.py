@@ -4,7 +4,7 @@ from fastapi import FastAPI, status, HTTPException, Request
 from loguru import logger
 from contextlib import asynccontextmanager
 from app.schemas import SemanticRequest, SemanticResponse, RouteScore
-from app.services import embed, cosine_similarity
+from app.services.embedding import embed, cosine_similarity
 from app.config import config
 from dotenv import load_dotenv
 
