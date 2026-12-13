@@ -1,11 +1,12 @@
 import hashlib
 import uuid
 from qdrant_client import AsyncQdrantClient, models
+from app.config import config
 
-class QdrantIndexer:
+class IndexService:
 
-    def __init__(self, url: str):
-        self.client_url = url
+    def __init__(self):
+        self.client_url = f"http://{config.QDRANT_HOST}:{config.QDRANT_PORT}"
 
     async def init_client(self):
         """
@@ -13,7 +14,13 @@ class QdrantIndexer:
         """
         self.client = AsyncQdrantClient(url=self.client_url)
 
-    async def create_index_collection(self, collection_name: str, vector_size: int):
+    async def close_client(self):
+        """
+        Close the Qdrant client.
+        """
+        await self.client.close()
+
+    async def create_new_collection(self, collection_name: str, vector_size: int):
         """
         Create a collection in Qdrant if it doesn't exist.
         """
