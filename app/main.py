@@ -3,7 +3,7 @@ import os
 from fastapi import FastAPI, status, HTTPException, Request
 from loguru import logger
 from contextlib import asynccontextmanager
-from app.schemas import SemanticRequest, SemanticResponse, RouteScore
+from app.schemas.router import SemanticRequest, SemanticResponse, RouteScore
 from app.services.embedding import embed, cosine_similarity
 from app.config import config
 from dotenv import load_dotenv
@@ -14,11 +14,13 @@ DMR_URL = os.getenv("DMR_URL")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+
     # Initialize the HTTP client for the application
     logger.info("Starting semantic router")
     app.state.aclient = httpx.AsyncClient(base_url=DMR_URL, 
-                                       timeout=config.CLIENT_TIMEOUT)
+                                          timeout=config.CLIENT_TIMEOUT)
     yield
+
     # Close the HTTP client when the application shuts down
     await app.state.aclient.aclose()
     logger.info("Stopping semantic router")

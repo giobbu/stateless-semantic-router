@@ -2,11 +2,11 @@ services:
 
   qdrant:
     image: qdrant/qdrant:latest
-    restart: unless-stopped
     ports:
       - "6333:6333"
     volumes:
       - qdrant_data:/qdrant/storage
+    restart: unless-stopped
 
   semantic-router:
     build:
@@ -20,6 +20,10 @@ services:
       EMBEDDING_MODEL_NAME: ai/qwen3-embedding
       DMR_URL: http://model-runner.docker.internal/engines/v1
       CLIENT_TIMEOUT: 60
+    depends_on:
+      - qdrant
+    volumes:
+      - ./app/config.py:/app/config.py  # Mount the config.py file for dynamic configuration
     restart: unless-stopped
 
 volumes:
