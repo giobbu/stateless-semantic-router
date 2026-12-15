@@ -3,6 +3,7 @@ import numpy as np
 import httpx
 from dotenv import load_dotenv
 from app.config import config
+from app.schemas.router import RouteScore
 
 load_dotenv()  # Load environment variables from .env file
 
@@ -40,7 +41,8 @@ class EmbeddingService:
         data = response.json()
         # Preserve embedding order using the API index
         items = sorted(data["data"], key=lambda item: item["index"])
-        return [np.asarray(item["embedding"], dtype=np.float32) for item in items]
+        embeddings = [np.asarray(item["embedding"], dtype=np.float32) for item in items]
+        return embeddings[0], embeddings[1:]
     
     def cosine_similarity(a, b):
         """
@@ -50,3 +52,12 @@ class EmbeddingService:
         if denominator == 0:
             return 0.0
         return float(np.dot(a, b) / denominator)
+    
+    def get_sorted_routes_by_similarity(self, query_embedding, route_embeddings, routes):
+        """
+        Sort routes based on their cosine similarity to the query embedding.
+        """
+        results = [RouteScore(route=route, 
+                              score=self.cosine_similarity(query_embedding, embedding))
+                   for route, embedding in zip(routes, route_embeddings)]
+        return sorted(results, key=lambda x: x.score, reverse=True)
