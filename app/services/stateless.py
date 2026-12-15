@@ -1,5 +1,6 @@
 from app.schemas.router import RouteScore
 
+
 class StatelessRoutingService:
     """
     Stateless Routing Service that ranks available routes based on semantic relevance to a given query.

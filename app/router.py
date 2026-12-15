@@ -2,6 +2,7 @@ from fastapi import APIRouter, status, HTTPException, Request
 from loguru import logger
 from app.schemas.router import SemanticRequest, SemanticResponse
 from app.services.stateless import StatelessRoutingService
+from app.dependecies.ai.embedding import get_embedding_service
 
 router = APIRouter()
 
@@ -12,12 +13,12 @@ router = APIRouter()
     summary="Semantic Router",
     description="Ranks available routes by semantic relevance."
 )
-async def semantic_router(request:Request, body: SemanticRequest):
+async def semantic_router(body: SemanticRequest, embedding_service = get_embedding_service):
     """
     Endpoint to rank available routes based on semantic relevance to a given query.
     """
     try:
-        stateless_routing_service = StatelessRoutingService(embedding_service=request.app.state.embedding_service)
+        stateless_routing_service = StatelessRoutingService(embedding_service=embedding_service)
         results = await stateless_routing_service.rank_routes(query=body.query, routes=[route.dict() for route in body.routes]) 
         response = {
             "message": "Routes ranked successfully",

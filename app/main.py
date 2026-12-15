@@ -6,6 +6,12 @@ from app.router import router as stateless_semantic_router
 
 load_dotenv()  # Load environment variables from .env file
 
+def get_embedding_service(app: FastAPI):
+    """
+    Retrieve the EmbeddingService instance from the FastAPI application state.
+    """
+    return app.state.embedding_service
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
