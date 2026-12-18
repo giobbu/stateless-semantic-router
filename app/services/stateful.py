@@ -2,7 +2,7 @@ from app.services.embedding import EmbeddingService
 from app.services.index import IndexService
 from loguru import logger
 
-class RouterService:
+class StatefulRouterService:
     """
     RegistryService is responsible to register service for routing. Eache service is embedded and then indexed for semantic search.
     """

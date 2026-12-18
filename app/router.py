@@ -1,37 +1,7 @@
-from fastapi import APIRouter, status, HTTPException, Request
-from loguru import logger
-from app.schemas.router import SemanticRequest, SemanticResponse
-from app.services.stateless import StatelessRoutingService
-from app.dependecies.embedding import get_embedding_service
+from fastapi import APIRouter
+from app.endpoints.stateless import router as stateless_semantic_router
 
 router = APIRouter()
 
-@router.post(
-    "/router",
-    status_code=status.HTTP_200_OK,
-    response_model=SemanticResponse,
-    summary="Semantic Router",
-    description="Ranks available routes by semantic relevance."
-)
-async def semantic_router(body: SemanticRequest, embedding_service = get_embedding_service):
-    """
-    Endpoint to rank available routes based on semantic relevance to a given query.
-    """
-    try:
-        stateless_routing_service = StatelessRoutingService(embedding_service=embedding_service)
-        results = await stateless_routing_service.rank_routes(query=body.query, routes=[route.dict() for route in body.routes]) 
-        response = {
-            "message": "Routes ranked successfully",
-            "query": body.query,
-            "routes": results
-        }
-        return response
+router.include_router(stateless_semantic_router, tags=["Stateless Semantic Router"])
 
-    except HTTPException:
-        raise
-    except Exception:
-        logger.exception("Semantic routing failed")
-        raise HTTPException(
-            status_code=500,
-            detail="Semantic routing failed"
-        )

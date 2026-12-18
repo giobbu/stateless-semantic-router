@@ -2,7 +2,7 @@ from fastapi import FastAPI, status
 from loguru import logger
 from contextlib import asynccontextmanager
 from dotenv import load_dotenv
-from app.router import router as stateless_semantic_router
+from app.router import router as api_router
 
 load_dotenv()  # Load environment variables from .env file
 
@@ -38,13 +38,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-@app.get("/", status_code=status.HTTP_200_OK)
+@app.get("/",
+         tags=["Health Check"],
+         status_code=status.HTTP_200_OK
+)
 async def health_check():
     """
     Health check endpoint to verify that the semantic router is running.
     """
     return {"status": "semantic router is running"}
 
-app.include_router(stateless_semantic_router, 
-                   prefix="/api", 
-                   tags=["Semantic Router"])
+app.include_router(api_router)
