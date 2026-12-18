@@ -2,7 +2,7 @@ from fastapi import APIRouter, status, HTTPException, Request
 from loguru import logger
 from app.schemas.router import SemanticRequest, SemanticResponse
 from app.services.stateless import StatelessRoutingService
-from app.dependecies.ai.embedding import get_embedding_service
+from app.dependecies.embedding import get_embedding_service
 
 router = APIRouter()
 

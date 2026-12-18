@@ -11,6 +11,9 @@ EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME")
 DMR_URL = os.getenv("DMR_URL")
 
 class EmbeddingService:
+    """
+    Embedding Service that interacts with Docker Model Runner to generate embeddings for text.
+    """
 
     def __init__(self):
         self.embedding_url = DMR_URL
@@ -42,7 +45,7 @@ class EmbeddingService:
         # Preserve embedding order using the API index
         items = sorted(data["data"], key=lambda item: item["index"])
         embeddings = [np.asarray(item["embedding"], dtype=np.float32) for item in items]
-        return embeddings[0], embeddings[1:]
+        return embeddings
     
     def cosine_similarity(a, b):
         """

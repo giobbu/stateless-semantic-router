@@ -14,10 +14,9 @@ class StatelessRoutingService:
         """
         # embedding strategy: concatenate route name and description for embedding
         route_texts = [f"{route['name']}: {route['description']}" for route in routes]
-
         # make a single call to the embedding service for both the query and the routes
-        query_embedding, route_embeddings = await self.embedding_service.embed(texts=[query] + route_texts)
-
+        embeddings = await self.embedding_service.embed(texts=[query] + route_texts)
+        query_embedding, route_embeddings = embeddings[0], embeddings[1:]  # separate query embedding from route embeddings
         # rank routes by similarity to the query embedding
         results = self.embedding_service.get_sorted_routes_by_similarity(query_embedding=query_embedding, 
                                                                           route_embeddings=route_embeddings, 

@@ -20,6 +20,15 @@ class IndexService:
         """
         await self.client.close()
 
+    async def check_collection_exists(self, collection_name: str) -> bool:
+        """
+        Check if a collection exists in Qdrant.
+        """
+        try:
+            return await self.client.collection_exists(collection_name)
+        except Exception as e:
+            raise RuntimeError(f"Failed to check if collection '{collection_name}' exists: {e}")
+
     async def create_new_collection(self, collection_name: str, vector_size: int):
         """
         Create a collection in Qdrant if it doesn't exist.
@@ -33,10 +42,10 @@ class IndexService:
         except Exception as e:
             raise RuntimeError(f"Failed to create collection '{collection_name}': {e}")
         
-    async def add_routes_to_collection(self, 
-                                       collection_name: str, 
-                                       routes: list[dict], 
-                                       embeddings: list[list[float]]):
+    async def add_routes(self,
+                         collection_name: str, 
+                         routes: list[dict], 
+                         embeddings: list[list[float]]):
         """
         Add routes and their embeddings to the specified Qdrant collection.
         """
@@ -57,3 +66,15 @@ class IndexService:
                                     )
         except Exception as e:
             raise RuntimeError(f"Failed to add routes to collection '{collection_name}': {e}")
+        
+    async def get_most_similar_route(self, query_embedding: list[float], collection_name: str):
+        """
+        Retrieve the most similar route from the specified Qdrant collection based on the query embedding.
+        """
+        response = await self.client.query_points(
+                                                collection_name=collection_name,
+                                                query=query_embedding,
+                                                limit=1,
+                                                with_payload=True,
+                                            )
+        return response
