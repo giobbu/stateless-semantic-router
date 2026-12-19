@@ -1,4 +1,4 @@
-from fastapi import status, HTTPException, APIRouter
+from fastapi import status, HTTPException, APIRouter, Depends
 from loguru import logger
 from app.schemas.router import SemanticRequest, SemanticResponse
 from app.services.stateless import StatelessRoutingService
@@ -13,7 +13,7 @@ router = APIRouter()
     summary="Semantic Router",
     description="Ranks available routes by semantic relevance."
 )
-async def stateless_semantic_router(body: SemanticRequest, embedding_service = get_embedding_service):
+async def stateless_semantic_router(body: SemanticRequest, embedding_service = Depends(get_embedding_service)):
     """
     Endpoint to rank available routes based on semantic relevance to a given query.
     """

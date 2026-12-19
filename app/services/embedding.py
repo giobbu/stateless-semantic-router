@@ -47,20 +47,20 @@ class EmbeddingService:
         embeddings = [np.asarray(item["embedding"], dtype=np.float32) for item in items]
         return embeddings
     
-    def cosine_similarity(a, b):
+    def cosine_similarity(self, vec_a, vec_b):
         """
         Compute the cosine similarity between two vectors.
         """
-        denominator = np.linalg.norm(a) * np.linalg.norm(b)
+        denominator = np.linalg.norm(vec_a) * np.linalg.norm(vec_b)   # norms: ||a|| * ||b||
         if denominator == 0:
             return 0.0
-        return float(np.dot(a, b) / denominator)
+        return float(np.dot(vec_a, vec_b) / denominator)  # cosine similarity: (a . b) / (||a|| * ||b||)
     
     def get_sorted_routes_by_similarity(self, query_embedding, route_embeddings, routes):
         """
         Sort routes based on their cosine similarity to the query embedding.
         """
         results = [RouteScore(route=route, 
-                              score=self.cosine_similarity(query_embedding, embedding))
+                              score=self.cosine_similarity(vec_a=query_embedding, vec_b=embedding))
                    for route, embedding in zip(routes, route_embeddings)]
         return sorted(results, key=lambda x: x.score, reverse=True)
