@@ -1,19 +1,14 @@
 from pydantic import BaseModel, Field
-
-class Route(BaseModel):
-    """
-    Represents a route with a name and description.
-    """
-    name: str = Field(..., description="The name of the route.")
-    description: str = Field(..., description="A brief description of the route.")
+from app.schemas.route import Route
 
 
 class SemanticRequest(BaseModel):
     """
     Represents a semantic routing request containing a query and a list of routes.
     """
-    query: str = Field(..., description="The semantic query to process.")
-    routes: list[Route] = Field(..., min_length=1, description="A list of available routes to rank based on semantic relevance.")
+    query: str = Field(..., min_length=5, description="The semantic query to process.", example="Find the best route for a scenic drive.")
+    routes: list[Route] = Field(..., description="A list of available routes to rank based on semantic relevance.", example=[{"name": "Route A", "description": "A scenic route through the mountains."}, 
+                                                                                                                             {"name": "Route B", "description": "A fast route through the city."}])
 
 
 class RouteScore(BaseModel):

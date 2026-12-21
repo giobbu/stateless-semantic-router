@@ -3,7 +3,7 @@ import numpy as np
 import httpx
 from dotenv import load_dotenv
 from app.config import config
-from app.schemas.router import RouteScore
+from app.schemas.stateless import RouteScore
 
 load_dotenv()  # Load environment variables from .env file
 
