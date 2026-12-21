@@ -1,4 +1,4 @@
-from app.schemas.router import RouteScore
+from app.schemas.stateless import RouteScore
 
 
 class StatelessRoutingService:
