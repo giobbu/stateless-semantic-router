@@ -3,13 +3,19 @@ from app.schemas.route import Route
 
 # Registry request and response models for registering routes in a Qdrant collection
 
+class RegisteredRoute(BaseModel):
+    """
+    Represents a route that has been registered in a Qdrant collection.
+    """
+    id: str = Field(..., description="The unique identifier of the registered route in the Qdrant collection.")
+    name: str = Field(..., description="The name of the registered route.")
+
 class RegistryRequest(BaseModel):
     """
     Represents a request to register a list of routes in a Qdrant collection.
     """
     collection_name: str = Field(..., min_length=5, description="Qdrant's collection name", example="routes_collection")
-    routes: list[Route] = Field(..., description="A list of available routes to rank based on semantic relevance.", examples=[{"name": "Route A", "description": "A scenic route through the mountains."},
-                                                                                                                             {"name": "Route B", "description": "A fast route through the city."}])
+    routes: list[Route] = Field(..., description="A list of available routes to rank based on semantic relevance.", examples=[{"name": "Route A", "description": "A scenic route through the mountains."}])
 
 class RegistryResponse(BaseModel):
     """
@@ -17,7 +23,8 @@ class RegistryResponse(BaseModel):
     """
     message: str = Field(..., description="A message indicating the status of the routing operation.")
     collection_name: str = Field(..., description="Qdrant's collection name")
-    routes: list[Route] = Field(..., description="A list of available routes that were registered in the collection.")
+    routes: list[RegisteredRoute] = Field(..., description="A list of available routes that were registered in the collection.")
+
 
 # Get most relevant route by its semantic similarity with the query
 
@@ -32,7 +39,8 @@ class RouteScore(BaseModel):
     """
     Represents a route along with its semantic relevance score.
     """
-    route: Route = Field(..., description="The route being scored.")
+    name: str = Field(..., description="The name of the route.")
+    description: str = Field(..., description="A brief description of the route.")
     score: float = Field(..., description="The semantic relevance score of the route.")
 
 class SemanticResponse(BaseModel):
