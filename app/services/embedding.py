@@ -32,6 +32,18 @@ class EmbeddingService:
         """
         await self.client.aclose()
 
+    def get_embedding_model_name(self) -> str:
+        """
+        Get the name of the embedding model.
+        """
+        return EMBEDDING_MODEL_NAME
+
+    def get_embedding_model_ctx(self) -> int:
+        """
+        Get the context size of the embedding model.
+        """
+        return EMBEDDING_MODEL_CTX
+
     async def embed(self, texts: list[str]) -> list[np.ndarray]:
         """
         Generate embeddings using Docker Model Runner.
@@ -57,11 +69,10 @@ class EmbeddingService:
             return 0.0
         return float(np.dot(vec_a, vec_b) / denominator)  # cosine similarity: (a . b) / (||a|| * ||b||)
     
-    def get_sorted_routes_by_similarity(self, query_embedding, route_embeddings, routes):
+    def get_sorted_vectors_by_similarity(self, query_embedding, route_embeddings, routes):
         """
         Sort routes based on their cosine similarity to the query embedding.
         """
-        results = [RouteScore(route=route, 
-                              score=self.cosine_similarity(vec_a=query_embedding, vec_b=embedding))
+        results = [RouteScore(route=route, score=self.cosine_similarity(vec_a=query_embedding, vec_b=embedding))
                    for route, embedding in zip(routes, route_embeddings)]
         return sorted(results, key=lambda x: x.score, reverse=True)
