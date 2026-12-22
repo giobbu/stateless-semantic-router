@@ -21,6 +21,8 @@ services:
       EMBEDDING_MODEL_NAME: ai/qwen3-embedding
       DMR_URL: http://model-runner.docker.internal/engines/v1
       CLIENT_TIMEOUT: 60
+    env_file:
+      - .env
     depends_on:
       - qdrant
     volumes:
