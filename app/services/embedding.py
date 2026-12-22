@@ -8,6 +8,7 @@ from app.schemas.stateless import RouteScore
 load_dotenv()  # Load environment variables from .env file
 
 EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME")
+EMBEDDING_MODEL_CTX = int(os.getenv("EMBEDDING_MODEL_CTX"))
 DMR_URL = os.getenv("DMR_URL")
 
 class EmbeddingService:

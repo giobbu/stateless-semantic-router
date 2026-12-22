@@ -1,12 +1,18 @@
 import hashlib
 import uuid
 from qdrant_client import AsyncQdrantClient, models
-from app.config import config
+import os
+from dotenv import load_dotenv
+
+load_dotenv()  # Load environment variables from .env file
+
+QDRANT_PORT = int(os.getenv("QDRANT_PORT"))
+QDRANT_HOST = os.getenv("QDRANT_HOST")
 
 class IndexService:
 
     def __init__(self):
-        self.client_url = f"http://{config.QDRANT_HOST}:{config.QDRANT_PORT}"
+        self.client_url = f"http://{QDRANT_HOST}:{QDRANT_PORT}"
 
     async def init_client(self):
         """
