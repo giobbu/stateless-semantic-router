@@ -67,7 +67,7 @@ async def query_routing(body: StatefulRequest,
 
 @router.get("/collections",
             status_code=status.HTTP_200_OK,
-            response_model=list[str],
+            response_model=list[dict],  #TODO pydantic model
             summary="List All Collections",
             description="Retrieves a list of all collections in Qdrant.")
 async def list_collections(router_service:StatefulRouterService=Depends(get_stateful_service)):

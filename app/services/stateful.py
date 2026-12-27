@@ -59,7 +59,7 @@ class StatefulRouterService:
         return list_embedded_routes
 
 ## GET
-    async def get_collections(self) -> list[str]:
+    async def get_collections(self) -> list[dict]:
         """
         Retrieve all collections from Qdrant.
         """

@@ -2,6 +2,7 @@ import hashlib
 import uuid
 from qdrant_client import AsyncQdrantClient, models
 import os
+import asyncio
 from dotenv import load_dotenv
 
 load_dotenv()  # Load environment variables from .env file
@@ -26,6 +27,7 @@ class IndexService:
         """
         await self.client.close()
 
+## CHECK
     async def check_collection_exists(self, collection_name: str) -> bool:
         """
         Check if a collection exists in Qdrant.
@@ -45,6 +47,7 @@ class IndexService:
         except Exception as e:
             raise RuntimeError(f"Failed to check if collection '{collection_name}' has routes: {e}")
 
+## CREATE
     async def create_new_collection(self, collection_name: str, vector_size: int):
         """
         Create a collection in Qdrant if it doesn't exist.
@@ -57,7 +60,8 @@ class IndexService:
                 )
         except Exception as e:
             raise RuntimeError(f"Failed to create collection '{collection_name}': {e}")
-        
+
+## ADD   
     async def add_vector_points(self,
                          collection_name: str, 
                          routes: list[dict], 
@@ -87,6 +91,34 @@ class IndexService:
             return list_upsert_points
         except Exception as e:
             raise RuntimeError(f"Failed to add routes to collection '{collection_name}': {e}")
+
+## GET      
+    async def list_collections(self) -> list[str]:
+        """
+        List all collections in Qdrant.
+        """
+        try:
+            response = await self.client.get_collections()
+            names = [c.name for c in response.collections]
+            infos = await asyncio.gather(*(self.client.get_collection(name) for name in names))
+            return [
+                {
+                    "name": name,
+                    "num_points": info.points_count
+                }
+                for name, info in zip(names, infos)
+            ]
+        except Exception as e:
+            raise RuntimeError(f"Failed to list collections: {e}") from e
+        
+    async def list_routes(self, collection_name: str):
+        """
+        Get information about a specific collection in Qdrant.
+        """
+        try:
+            return await self.client.get_collection(collection_name)
+        except Exception as e:
+            raise RuntimeError(f"Failed to get info for collection '{collection_name}': {e}")
         
     async def get_most_similar_vector(self, query_embedding: list[float], collection_name: str):
         """
@@ -100,7 +132,8 @@ class IndexService:
                                                 )
         most_similar_route = response.points[0]
         return most_similar_route
-    
+
+## REMOVE
     async def remove_collection(self, collection_name: str):
         """
         Remove a collection from Qdrant.
@@ -122,20 +155,4 @@ class IndexService:
         except Exception as e:
             raise RuntimeError(f"Failed to remove routes from collection '{collection_name}': {e}")
         
-    async def list_collections(self):
-        """
-        List all collections in Qdrant.
-        """
-        try:
-            return await self.client.get_collections()
-        except Exception as e:
-            raise RuntimeError(f"Failed to list collections: {e}")
-        
-    async def get_collection_info(self, collection_name: str):
-        """
-        Get information about a specific collection in Qdrant.
-        """
-        try:
-            return await self.client.get_collection(collection_name)
-        except Exception as e:
-            raise RuntimeError(f"Failed to get info for collection '{collection_name}': {e}")
+
