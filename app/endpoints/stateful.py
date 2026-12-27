@@ -3,10 +3,8 @@ from fastapi import APIRouter, status, Depends, HTTPException
 from app.schemas.stateful import RegistryRequest, RegistryResponse
 from app.schemas.stateful import SemanticRequest as StatefulRequest
 from app.schemas.stateful import SemanticResponse as StatefulResponse
-from app.services.embedding import EmbeddingService
-from app.services.index import IndexService
 from app.services.stateful import StatefulRouterService
-from app.dependencies.services import get_embedding_service, get_index_service
+from app.dependencies.services import get_stateful_service
 
 router = APIRouter()
 
@@ -16,19 +14,19 @@ router = APIRouter()
             summary="Registry New Routes",
             description="Ranks available routes by semantic relevance.")
 async def route_register(body: RegistryRequest,
-                         embedding_service:EmbeddingService=Depends(get_embedding_service),
-                         index_service:IndexService=Depends(get_index_service)):
+                         router_service:StatefulRouterService=Depends(get_stateful_service)):
     """
     Registers new routes in a Qdrant collection. If the collection does not exist, it will be created automatically.
     """
     logger.info(f"Received request to register routes in collection '{body.collection_name}'.")
-    router_service = StatefulRouterService(embedding_service=embedding_service, index_service=index_service)
-
+ 
+    # check collection exists
     collection_exists = await router_service.check_collection_exists(collection_name=body.collection_name)
     if not collection_exists:
         await router_service.register_new_collection(collection_name=body.collection_name) 
     logger.info(f"Registering routes in collection '{body.collection_name}'.")
 
+    # add routes
     list_embedded_routes = await router_service.add_routes(routes=[route.model_dump() for route in body.routes],
                                     collection_name=body.collection_name)
     logger.info(f"Routes registered successfully in collection '{body.collection_name}'.")
@@ -43,10 +41,11 @@ async def route_register(body: RegistryRequest,
              summary="Query Routes by Semantic Similarity",
              description="Retrieves the most relevant route based on semantic similarity to the provided query.")
 async def query_routing(body: StatefulRequest,
-                        embedding_service: EmbeddingService = Depends(get_embedding_service),
-                        index_service: IndexService = Depends(get_index_service)):
+                        router_service:StatefulRouterService=Depends(get_stateful_service)):
+    """
+    Retrieves the most relevant route from a specified collection based on semantic similarity to the provided query.
+    """
     # check if collection exists
-    router_service = StatefulRouterService(embedding_service=embedding_service, index_service=index_service)
     collection_exists = await router_service.check_collection_exists(collection_name=body.collection_name)
     if not collection_exists:
         logger.error(f"Collection '{body.collection_name}' does not exist.")
@@ -65,3 +64,16 @@ async def query_routing(body: StatefulRequest,
     return StatefulResponse(message="Most relevant route retrieved successfully.",
                             query=body.query,
                             retrieved_route=relevant_route)
+
+@router.get("/collections",
+            status_code=status.HTTP_200_OK,
+            response_model=list[str],
+            summary="List All Collections",
+            description="Retrieves a list of all collections in Qdrant.")
+async def list_collections(router_service:StatefulRouterService=Depends(get_stateful_service)):
+    """
+    Retrieves a list of all collections in Qdrant.
+    """
+    collections = await router_service.get_collections()
+    logger.info(f"Retrieved {len(collections)} collections from Qdrant.")
+    return collections

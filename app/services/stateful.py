@@ -15,6 +15,8 @@ class StatefulRouterService:
         self.embedding_service = embedding_service
         self.index_service = index_service
 
+## REGISTER
+
     async def register_new_collection(self, collection_name: str):
         """
         Register a new collection in Qdrant if it does not already exist.
@@ -24,6 +26,8 @@ class StatefulRouterService:
         await self.index_service.create_new_collection(collection_name=collection_name,
                                                   vector_size=embedding_context_window)
         logger.info(f"Collection '{collection_name}' created successfully.")
+
+## CHECK
 
     async def check_collection_exists(self, collection_name: str) -> bool:
         """
@@ -37,6 +41,7 @@ class StatefulRouterService:
         """
         return await self.index_service.check_collection_has_routes(collection_name=collection_name)
 
+## ADD
     async def add_routes(self, collection_name: str, routes: list[dict]):
         """
         Register a single service by embedding its routes and indexing them in Qdrant.
@@ -53,22 +58,15 @@ class StatefulRouterService:
         logger.info(f"Indexed {len(routes)} routes in collection '{collection_name}'.")
         return list_embedded_routes
 
-    async def remove_specific_routes(self, collection_name:str, routes:list[dict]):
+## GET
+    async def get_collections(self) -> list[str]:
         """
-        Remove specific routes from a collection in Qdrant.
+        Retrieve all collections from Qdrant.
         """
-        route_names = [route["name"] for route in routes]
-        await self.index_service.remove_vector_points(collection_name=collection_name, 
-                                                        route_names=route_names)
-        logger.info(f"Removed {len(routes)} routes from collection '{collection_name}'.")
-
-    async def remove_collection(self, collection_name:str):
-        """
-        Remove a collection from Qdrant.
-        """
-        await self.index_service.remove_collection(collection_name=collection_name)
-        logger.info(f"Removed collection '{collection_name}' from Qdrant.")
-
+        collections = await self.index_service.list_collections()
+        logger.info(f"Retrieved {len(collections)} collections from Qdrant.")
+        return collections
+    
     async def get_relevant_route(self, query: str, collection_name:str) -> list[dict]:
         """
         Rank the provided routes based on their semantic relevance to the query.
@@ -87,5 +85,24 @@ class StatefulRouterService:
                             "score": most_similar_route.score
                         }
         return relevant_route
+
+## REMOVE
+    async def remove_routes(self, collection_name:str, routes:list[dict]):
+        """
+        Remove specific routes from a collection in Qdrant.
+        """
+        route_names = [route["name"] for route in routes]
+        await self.index_service.remove_vector_points(collection_name=collection_name, 
+                                                        route_names=route_names)
+        logger.info(f"Removed {len(routes)} routes from collection '{collection_name}'.")
+
+    async def remove_collection(self, collection_name:str):
+        """
+        Remove a collection from Qdrant.
+        """
+        await self.index_service.remove_collection(collection_name=collection_name)
+        logger.info(f"Removed collection '{collection_name}' from Qdrant.")
+
+
         
 
