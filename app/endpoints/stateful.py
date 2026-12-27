@@ -1,6 +1,6 @@
 from loguru import logger
 from fastapi import APIRouter, status, Depends, HTTPException
-from app.schemas.stateful import RegistryRequest, RegistryResponse
+from app.schemas.stateful import RegistryRequest, RegistryResponse, ListCollectionsResponse
 from app.schemas.stateful import SemanticRequest as StatefulRequest
 from app.schemas.stateful import SemanticResponse as StatefulResponse
 from app.services.stateful import StatefulRouterService
@@ -67,7 +67,7 @@ async def query_routing(body: StatefulRequest,
 
 @router.get("/collections",
             status_code=status.HTTP_200_OK,
-            response_model=list[dict],  #TODO pydantic model
+            response_model=ListCollectionsResponse,
             summary="List All Collections",
             description="Retrieves a list of all collections in Qdrant.")
 async def list_collections(router_service:StatefulRouterService=Depends(get_stateful_service)):
@@ -76,4 +76,8 @@ async def list_collections(router_service:StatefulRouterService=Depends(get_stat
     """
     collections = await router_service.get_collections()
     logger.info(f"Retrieved {len(collections)} collections from Qdrant.")
-    return collections
+    num_collections = len(collections)
+    return ListCollectionsResponse(message="Collections retrieved succesfully",
+                                   num_collections=num_collections,
+                                   collections=collections
+                                   )

@@ -67,6 +67,9 @@ class StatefulRouterService:
         logger.info(f"Retrieved {len(collections)} collections from Qdrant.")
         return collections
     
+    async def get_routes(self, collection_name:str):
+        pass
+    
     async def get_relevant_route(self, query: str, collection_name:str) -> list[dict]:
         """
         Rank the provided routes based on their semantic relevance to the query.
@@ -87,6 +90,14 @@ class StatefulRouterService:
         return relevant_route
 
 ## REMOVE
+
+    async def remove_collection(self, collection_name:str):
+        """
+        Remove a collection from Qdrant.
+        """
+        await self.index_service.remove_collection(collection_name=collection_name)
+        logger.info(f"Removed collection '{collection_name}' from Qdrant.")
+
     async def remove_routes(self, collection_name:str, routes:list[dict]):
         """
         Remove specific routes from a collection in Qdrant.
@@ -96,12 +107,6 @@ class StatefulRouterService:
                                                         route_names=route_names)
         logger.info(f"Removed {len(routes)} routes from collection '{collection_name}'.")
 
-    async def remove_collection(self, collection_name:str):
-        """
-        Remove a collection from Qdrant.
-        """
-        await self.index_service.remove_collection(collection_name=collection_name)
-        logger.info(f"Removed collection '{collection_name}' from Qdrant.")
 
 
         

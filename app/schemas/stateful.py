@@ -50,3 +50,13 @@ class SemanticResponse(BaseModel):
     message: str = Field(..., description="A message indicating the status of the routing operation.")
     query: str = Field(..., description="The original semantic query.")
     retrieved_route: RouteScore = Field(..., description="The most relevant route.")
+
+
+# Get all collections
+
+class ListCollectionsResponse(BaseModel):
+    """
+    """
+    message:str = Field(..., description="")
+    num_collections:int = Field(..., description="")
+    collections:list[dict] = Field(..., description="")
