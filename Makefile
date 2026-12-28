@@ -6,6 +6,9 @@ help:
 	@echo "Getting Started Commands:"
 	@echo "  make build	  - Build and start the Docker containers"
 	@echo "  make destroy	- Stop and remove the Docker containers"
+	@echo "  make dev-up	  - Start the Docker containers in development mode"
+	@echo "  make dev-again - Restart the Docker containers in development mode"
+	@echo "  make dev-down  - Stop the Docker containers in development mode"
 
 build:
 	@echo "Building and starting the Docker containers..."
