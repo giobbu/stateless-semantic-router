@@ -14,3 +14,15 @@ build:
 destroy:
 	@echo "Stopping and removing the Docker containers..."
 	docker compose -p semantic-router down
+
+dev-up:
+	@echo "Starting the Docker containers in development mode..."
+	docker compose -p semantic-router-dev -f docker-compose.dev.yml  up -d
+
+dev-again:
+	@echo "Restarting the Docker containers in development mode..."
+	docker compose -p semantic-router-dev -f docker-compose.dev.yml restart semantic-router
+
+dev-down:
+	@echo "Stopping the Docker containers in development mode..."
+	docker compose -p semantic-router-dev -f docker-compose.dev.yml down
