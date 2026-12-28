@@ -11,8 +11,8 @@ services:
 
   semantic-router:
     build:
-      context: .
-      dockerfile: Dockerfile.dev
+      context: ..
+      dockerfile: docker/Dockerfile.dev
     container_name: semantic-router
     image: semantic-router:v1.0.0
     ports:
@@ -22,11 +22,11 @@ services:
       DMR_URL: http://model-runner.docker.internal/engines/v1
       CLIENT_TIMEOUT: 60
     env_file:
-      - .env
+      - ../.env
     depends_on:
       - qdrant
     volumes:
-      - ./app:/home/app 
+      - ../app:/home/app 
     restart: unless-stopped
 
 volumes:

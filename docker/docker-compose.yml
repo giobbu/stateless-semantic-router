@@ -11,8 +11,8 @@ services:
 
   semantic-router:
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: docker/Dockerfile
     container_name: semantic-router
     image: semantic-router:v1.0.0
     ports:
@@ -22,11 +22,11 @@ services:
       DMR_URL: http://model-runner.docker.internal/engines/v1
       CLIENT_TIMEOUT: 60
     env_file:
-      - .env
+      - ../.env
     depends_on:
       - qdrant
     volumes:
-      - ./app/config.py:/app/config.py  # Mount the config.py file for dynamic configuration
+      - ../app/config.py:/home/app/config.py  # Mount the config.py file for dynamic configuration
     restart: unless-stopped
 
 volumes:

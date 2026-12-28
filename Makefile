@@ -1,6 +1,9 @@
 # Makefile
 
-.PHONY: help install upgrade test
+.PHONY: help build destroy dev-up dev-again dev-down
+
+COMPOSE= docker compose -p semantic-router -f docker/docker-compose.yml
+COMPOSE_DEV= docker compose -p semantic-router-dev -f docker/docker-compose.dev.yml
 
 help:
 	@echo "Getting Started Commands:"
@@ -12,20 +15,20 @@ help:
 
 build:
 	@echo "Building and starting the Docker containers..."
-	docker compose -p semantic-router up --build -d
+	$(COMPOSE) up --build -d
 
 destroy:
 	@echo "Stopping and removing the Docker containers..."
-	docker compose -p semantic-router down
+	$(COMPOSE) down
 
 dev-up:
 	@echo "Starting the Docker containers in development mode..."
-	docker compose -p semantic-router-dev -f docker-compose.dev.yml  up -d
+	$(COMPOSE_DEV) up --build -d
 
 dev-again:
 	@echo "Restarting the Docker containers in development mode..."
-	docker compose -p semantic-router-dev -f docker-compose.dev.yml restart semantic-router
+	$(COMPOSE_DEV) restart semantic-router
 
 dev-down:
 	@echo "Stopping the Docker containers in development mode..."
-	docker compose -p semantic-router-dev -f docker-compose.dev.yml down
+	$(COMPOSE_DEV) down
