@@ -2,12 +2,8 @@
 on:
   push:
     branches: [main, feat_registry]
-    paths:
-      - "app/**"
-      - "docker/**"
-      - "Makefile"
-      - "pyproject.toml"
-      - ".env.example"
+    paths-ignore:
+      - "README.md"
   workflow_dispatch:
 
 permissions:
@@ -28,23 +24,26 @@ safe-outputs:
     protected-files: allowed
 ---
 
-# Aggiorna il README
+# Aggiorna il README in base al repository
 
-Confronta `README.md` con lo stato attuale del repository e correggi solo
-ciò che è obsoleto o mancante.
+Esplora l'intero repository e aggiorna `README.md` in modo che descriva
+il progetto com'è oggi. Parti dal codice, non dal README attuale.
 
-Controlla in particolare:
+Il README deve spiegare:
 
-- avvio con Docker e target del `Makefile`;
-- file compose in `docker/`;
-- variabili d'ambiente in `.env.example` (non leggere né citare `.env`);
-- endpoint API in `app/`;
-- requisiti in `pyproject.toml`.
+- scopo del progetto e architettura;
+- struttura delle cartelle;
+- requisiti e installazione;
+- avvio locale, con Docker e con il `Makefile`;
+- configurazione (da `.env.example`);
+- endpoint API, con esempi di utilizzo;
+- test, se presenti.
 
 Regole:
 
+- Puoi riscrivere, aggiungere o rimuovere sezioni.
 - Documenta solo ciò che puoi verificare nel codice.
-- Mantieni lingua, stile e struttura del README attuale.
+- Non leggere né citare `.env`.
+- Mantieni la lingua del README attuale.
 - Modifica soltanto `README.md`.
-- Se ci sono differenze, apri una pull request spiegando cosa è cambiato.
-- Se il README è già aggiornato, non aprire nessuna pull request.
+- Apri una pull request che riassuma le modifiche.
