@@ -19,7 +19,7 @@ async def stateless_semantic_router(body: StatelessRequest, embedding_service = 
     try:
         stateless_routing_service = StatelessRoutingService(embedding_service=embedding_service)
         results = await stateless_routing_service.rank_routes(query=body.query, 
-                                                              routes=[route.dict() for route in body.routes]) 
+                                                              routes=[route.model_dump() for route in body.routes]) 
         response = {
                     "message": "Routes ranked successfully",
                     "query": body.query,

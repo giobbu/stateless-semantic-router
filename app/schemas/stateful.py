@@ -14,7 +14,7 @@ class RegistryRequest(BaseModel):
     """
     Represents a request to register a list of routes in a Qdrant collection.
     """
-    collection_name: str = Field(..., min_length=5, description="Qdrant's collection name", example="routes_collection")
+    collection_name: str = Field(..., min_length=5, description="Qdrant's collection name", examples=["routes_collection"])
     routes: list[Route] = Field(..., description="A list of available routes to rank based on semantic relevance.", examples=[{"name": "Route A", "description": "A scenic route through the mountains."}])
 
 class RegistryResponse(BaseModel):

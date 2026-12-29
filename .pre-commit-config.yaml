@@ -12,7 +12,6 @@ repos:
 
   - repo: local
     hooks:
-
       - id: pytest
         name: Run pytest
         entry: uv run pytest  # Adjust this line if you're using a different command to run tests
