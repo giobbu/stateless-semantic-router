@@ -33,6 +33,64 @@ The exact URL may differ depending on your Docker environment and Model Runner c
 
 ## Getting Started
 
+Clone the repository and create your environment file:
+
+```bash
+git clone https://github.com/giobbu/stateless-semantic-router.git
+cd stateless-semantic-router
+cp .env.example .env
+```
+
+Pull the embedding model, then build and start the containers:
+
+```bash
+docker model pull ai/qwen3-embedding
+make build
+```
+
+The interactive API docs are available at <http://localhost:8000/docs>.
+
+### Example request
+
+```bash
+curl -X POST http://localhost:8000/router \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "Find the best route for a scenic drive.",
+    "routes": [
+      {"name": "Route A", "description": "A scenic route through the mountains."},
+      {"name": "Route B", "description": "A fast highway between two cities."}
+    ]
+  }'
+```
+
+The `query` must be at least 5 characters long.
+
+### Development
+
+```bash
+make dev-up     # build and start in development mode
+make dev-again  # restart the router service
+make dev-down   # stop the development containers
+```
+
+### Tests
+
+With [uv](https://docs.astral.sh/uv/) installed:
+
+```bash
+uv sync
+uv run pytest --cov=app --cov-report=term-missing
+```
+
+### Stopping the service
+
+```bash
+make destroy
+```
+
+Run `make help` to list the available commands.
+
 
 
 ## License
