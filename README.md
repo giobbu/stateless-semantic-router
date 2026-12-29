@@ -1,25 +1,11 @@
-# (Stateless) Semantic Router
+[![CI](https://github.com/giobbu/stateless-semantic-router/actions/workflows/ci.yml/badge.svg)](https://github.com/giobbu/stateless-semantic-router/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/giobbu/stateless-semantic-router/graph/badge.svg)](https://codecov.io/gh/giobbu/stateless-semantic-router)
+
+# Semantic Router
 
 A lightweight semantic routing API built with **FastAPI**, **Docker Model Runner (DMR)**, and **embedding models**.
 
 The service evaluates an incoming natural-language query against a list of available routes and ranks them according to semantic similarity. This allows applications to select the most relevant route based on meaning rather than exact keyword matching.
-
-
-## How It Works
-
-The semantic router uses embeddings to represent text as numerical vectors.
-
-For each incoming request, it generates:
-
-- One embedding for the user's query.
-- One embedding for each candidate route, based on its name and description.
-
-It then calculates **cosine similarity**.
-
-A higher score indicates greater semantic similarity between the query and the route description.
-
-The API returns all candidate routes ordered from the highest to the lowest similarity score.
-
 
 ## Requirements
 
@@ -47,117 +33,6 @@ The exact URL may differ depending on your Docker environment and Model Runner c
 
 ## Getting Started
 
-### 1. Start the application
-
-```bash
-docker compose up --build -d
-```
-
-### 2. Check the application
-
-The API will be available at:
-
-```text
-http://localhost:8000
-```
-
-Interactive API documentation:
-
-```text
-http://localhost:8000/docs
-```
-
-OpenAPI specification:
-
-```text
-http://localhost:8000/openapi.json
-```
-
-## API Usage
-
-### Endpoint
-
-```http
-POST /router
-```
-
-The endpoint receives a natural-language query and a list of candidate routes.
-
-### Example request
-
-```json
-{
-  "query": "I want to know the weather forecast for tomorrow",
-  "routes": [
-    {
-      "name": "weather",
-      "description": "Handles weather forecasts, current weather conditions, and temperature information."
-    },
-    {
-      "name": "news",
-      "description": "Handles news, current events, and information about recent developments."
-    },
-    {
-      "name": "shopping",
-      "description": "Handles product searches, price comparisons, and shopping recommendations."
-    }
-  ]
-}
-```
-
-### Example response
-
-```json
-{
-  "message": "Semantic routing completed successfully.",
-  "query": "I want to know the weather forecast for tomorrow",
-  "routes": [
-    {
-      "route": {
-        "name": "weather",
-        "description": "Handles weather forecasts, current weather conditions, and temperature information."
-      },
-      "score": 0.87
-    },
-    {
-      "route": {
-        "name": "news",
-        "description": "Handles news, current events, and information about recent developments."
-      },
-      "score": 0.42
-    },
-    {
-      "route": {
-        "name": "shopping",
-        "description": "Handles product searches, price comparisons, and shopping recommendations."
-      },
-      "score": 0.18
-    }
-  ]
-}
-```
-
-*The similarity scores above are illustrative and may vary depending on the embedding model and input text.*
-
-### Example using cURL
-
-```bash
-curl -X POST "http://localhost:8000/router" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "query": "What will the weather be like tomorrow?",
-    "routes": [
-      {
-        "name": "weather",
-        "description": "Provides weather forecasts and current weather conditions."
-      },
-      {
-        "name": "news",
-        "description": "Provides news and information about current events."
-      }
-    ]
-  }'
-```
 
 
 ## License
