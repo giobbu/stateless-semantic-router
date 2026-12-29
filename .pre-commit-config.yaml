@@ -4,3 +4,17 @@ repos:
     hooks:
       - id: check-added-large-files
         args: ['--maxkb=140000']  # Set max file size
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+
+  - repo: local
+    hooks:
+
+      - id: pytest
+        name: Run pytest
+        entry: uv run pytest  # Adjust this line if you're using a different command to run tests
+        language: system
+        pass_filenames: false
