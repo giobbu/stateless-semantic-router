@@ -3,9 +3,6 @@ import uuid
 from qdrant_client import AsyncQdrantClient, models
 import os
 import asyncio
-from dotenv import load_dotenv
-
-load_dotenv()  # Load environment variables from .env file
 
 QDRANT_PORT = int(os.getenv("QDRANT_PORT"))
 QDRANT_HOST = os.getenv("QDRANT_HOST")

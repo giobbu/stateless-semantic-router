@@ -1,11 +1,8 @@
 import os
 import numpy as np
 import httpx
-from dotenv import load_dotenv
 from app.config import config
 from app.schemas.stateless import RouteScore
-
-load_dotenv()  # Load environment variables from .env file
 
 EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME")
 EMBEDDING_MODEL_CTX = int(os.getenv("EMBEDDING_MODEL_CTX"))
