@@ -1,15 +1,15 @@
 ---
 on:
-  push:
-    branches: [main, feat_registry]
-    paths-ignore:
-      - "README.md"
   workflow_dispatch:
 
 permissions:
   contents: read
 
-engine: copilot
+engine:
+  id: copilot
+  model: claude-haiku-5.5
+
+timeout-minutes: 8
 
 tools:
   edit:
@@ -24,26 +24,17 @@ safe-outputs:
     protected-files: allowed
 ---
 
-# Aggiorna il README in base al repository
+# Aggiorna il README
 
-Esplora l'intero repository e aggiorna `README.md` in modo che descriva
-il progetto com'è oggi. Parti dal codice, non dal README attuale.
+Aggiorna `README.md` in modo che rispecchi il repository attuale.
 
-Il README deve spiegare:
-
-- scopo del progetto e architettura;
-- struttura delle cartelle;
-- requisiti e installazione;
-- avvio locale, con Docker e con il `Makefile`;
-- configurazione (da `.env.example`);
-- endpoint API, con esempi di utilizzo;
-- test, se presenti.
+Leggi solo, con un unico comando se possibile: `README.md`, `Makefile`,
+`pyproject.toml`, `.env.example`, i file in `docker/` e in `app/`.
 
 Regole:
 
-- Puoi riscrivere, aggiungere o rimuovere sezioni.
-- Documenta solo ciò che puoi verificare nel codice.
+- Modifica solo le sezioni obsolete o mancanti, non riscrivere il resto.
+- Non eseguire il codice, i test o altri comandi non consentiti.
 - Non leggere né citare `.env`.
-- Mantieni la lingua del README attuale.
-- Modifica soltanto `README.md`.
-- Apri una pull request che riassuma le modifiche.
+- Mantieni lingua e stile attuali.
+- Apri una pull request con un riassunto breve.
