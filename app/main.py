@@ -1,10 +1,12 @@
+from dotenv import load_dotenv
+
+load_dotenv()  # Load environment variables from .env file
+
 from fastapi import FastAPI, status
 from loguru import logger
 from contextlib import asynccontextmanager
-from dotenv import load_dotenv
 from app.router import router as api_router
 
-load_dotenv()  # Load environment variables from .env file
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

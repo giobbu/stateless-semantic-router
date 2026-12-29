@@ -25,6 +25,9 @@ jobs:
           uv --version
           uv sync
 
+      - name: Create .env for tests
+        run: cp .env.example .env
+
       # Run tests with coverage
       - name: Run tests with pytest-cov
         run: |
