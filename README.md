@@ -10,7 +10,6 @@ Semantic routing API built with **FastAPI**, **Docker Model Runner (DMR)** and *
 - Docker Desktop, or Docker Engine with Compose
 - Docker Model Runner enabled and reachable from containers
 - Embedding model: `ai/qwen3-embedding` (default)
-- [uv](https://docs.astral.sh/uv/) (tests only)
 
 ## Quick start
 
@@ -52,6 +51,7 @@ curl -X POST http://localhost:8000/router \
 
 ### Stateful
 
+Register routes:
 ```bash
 curl -X POST http://localhost:8000/register \
   -H "Content-Type: application/json" \
@@ -59,7 +59,10 @@ curl -X POST http://localhost:8000/register \
     "collection_name": "routes_collection",
     "routes": [{"name": "Route A", "description": "A scenic route through the mountains."}]
   }'
+```
 
+Run semantic routing:
+```bash
 curl -X POST http://localhost:8000/routing \
   -H "Content-Type: application/json" \
   -d '{"collection_name": "routes_collection", "query": "I want a scenic drive."}'
@@ -70,7 +73,7 @@ curl -X POST http://localhost:8000/routing \
 Stack: **cAdvisor** (container metrics) → **Prometheus** (storage) → **Grafana** (dashboards). Requires Docker Compose 2.23.1+.
 
 ```bash
-docker compose -p monitoring -f docker/docker-compose.monitoring.yml up -d
+make monitor-up
 ```
 
 | Service | URL |
@@ -79,7 +82,7 @@ docker compose -p monitoring -f docker/docker-compose.monitoring.yml up -d
 | Prometheus | <http://localhost:9090/targets> (`cadvisor` must be **UP**) |
 | Grafana | <http://localhost:3000> |
 
-### Import the Grafana dashboard
+### Import the `cAdvisor` dashboard
 
 1. Log in with `admin` / `admin` and set a new password.
 2. Go to **Dashboards → New → Import**.
@@ -92,7 +95,7 @@ No data? Set the time range to **Last 15 minutes** and wait a couple of minutes.
 Stop monitoring:
 
 ```bash
-docker compose -p monitoring -f docker/docker-compose.monitoring.yml down
+make monitor-down
 ```
 
 > **Security:** cAdvisor runs privileged with access to the Docker socket. Use it for local development; ports are bound to `127.0.0.1`.
@@ -109,12 +112,6 @@ docker compose -p monitoring -f docker/docker-compose.monitoring.yml down
 | `make destroy` | Stop and remove containers |
 | `make help` | List commands |
 
-## Tests
-
-```bash
-uv sync
-uv run pytest --cov=app --cov-report=term-missing
-```
 
 ## License
 
